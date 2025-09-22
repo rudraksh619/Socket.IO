@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>socket connection</title>
+  </head>
+  <body>
+    <input type="text" placeholder="Enter Text" id="message-area" />
+
+    <button id="btn">Send</button>
+    <!-- loading the socket to the cloient side to get gloal in stance of socket  -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!--  write down the scripjt to connect the inintiatre the connection 
+       -->
+
+    <script>
+      const socket = io();
+      // get the instanace of socket server
+
+      const message_area = document.getElementById("message-area");
+
+      const send_button = document.getElementById("btn");
+
+      send_button.addEventListener("click", (e) => {
+        const message = message_area.value;
+        console.log(message);
+        socket.emit("frontendMessage", message);
+      });
+
+      socket.on("backendmessage", (message) => {
+        console.log(message);
+        const new_element = document.createElement("p");
+        new_element.innerText = message;
+        document.body.appendChild(new_element);
+      });
+    </script>
+  </body>
+</html>

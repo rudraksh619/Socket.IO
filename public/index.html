@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>socket - chat</title>
+</head>
+<body>
+   <input type="text" placeholder="enter Message" id="messagesection">
+   <button id="btn">Send</button>
+
+</body>
+<!-- instaling the scoket instanse at client side -->
+
+<script src="socket.io/socket.io.js"></script>
+
+<script>
+    const socket = io();
+    // calling the server to update the reuest to websocket
+
+    const sendbttn = document.getElementById("btn");
+
+    socket.on("server-message", (message)=> console.log(message) )
+
+    const messagefield = document.getElementById("messagesection");
+
+    sendbttn.addEventListener("click" , (e)=>{
+
+        const message = messagefield.value;
+        socket.emit("send-message", message)
+    })
+
+    
+
+   
+
+    // socket.emit("send-message" , )
+
+    
+
+    
+</script>
+
+</html>
